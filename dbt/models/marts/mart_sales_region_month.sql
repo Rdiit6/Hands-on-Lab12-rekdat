@@ -1,0 +1,11 @@
+-- Part E.1 - Sales per region per month (Kaggle Practice 10, Q1)
+select
+    d.ym,
+    c.region,
+    sum(f.total_amount) as revenue,
+    count(*)            as num_orders
+from {{ ref('fact_sales') }}   f
+join {{ ref('dim_customer') }} c on f.customer_id = c.customer_id
+join {{ ref('dim_date') }}     d on f.date_key    = d.date_key
+group by 1, 2
+order by 1, 3 desc
